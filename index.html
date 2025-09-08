@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .quiz-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .question {
+            font-weight: bold;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .options button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #007BFF;
+            color: white;
+        }
+
+        .options button:hover {
+            background: #0056b3;
+        }
+
+        #score {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>Quiz Time!</h1>
+        <div id="quiz">
+            <p class="question" id="question"></p>
+            <div class="options">
+                <button id="option0" onclick="checkAnswer(0)"></button>
+                <button id="option1" onclick="checkAnswer(1)"></button>
+                <button id="option2" onclick="checkAnswer(2)"></button>
+                <button id="option3" onclick="checkAnswer(3)"></button>
+            </div>
+        </div>
+        <p id="score"></p>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "What does HTML stand for?",
+                options: ["Hyper Trainer Marking Language", "Hyper Text Markup Language", "Hyper Text Marketing Language", "Hyper Text Markdown Language"],
+                answer: 1
+            },
+            {
+                question: "Which language is used for styling web pages?",
+                options: ["HTML", "JQuery", "CSS", "XML"],
+                answer: 2
+            },
+            {
+                question: "Inside which HTML element do we put JavaScript?",
+                options: ["<js>", "<javascript>", "<script>", "<scripting>"],
+                answer: 2
+            },
+            {
+                question: "Which symbol is used for comments in JavaScript?",
+                options: ["//", "/* */", "#", "<!-- -->"],
+                answer: 0
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = quizData[currentQuestion];
+            document.getElementById('question').textContent = q.question;
+            q.options.forEach((option, index) => {
+                document.getElementById('option' + index).textContent = option;
+            });
+        }
+
+        function checkAnswer(selected) {
+            if (selected === quizData[currentQuestion].answer) {
+                score++;
+            }
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quiz').style.display = 'none';
+                document.getElementById('score').textContent = `Your score: ${score}/${quizData.length}`;
+            }
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
